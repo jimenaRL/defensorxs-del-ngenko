@@ -87,7 +87,7 @@ test("home renders the requested sections and media placeholders in each languag
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main, locale);
     const sections = [...main.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)].map((match) => match[1]);
-    assert.equal(sections.length, 9, locale);
+    assert.equal(sections.length, 10, locale);
     assert.match(sections[0], /<h1\b/);
     assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
     assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
@@ -127,6 +127,9 @@ test("home renders the requested sections and media placeholders in each languag
     assert.equal((gallery.match(/aria-pressed=/g) ?? []).length, 6);
     const labels = [...gallery.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(labels).size, 6);
+    assert.match(sections[9], /<h2\b[^>]*id="surterritoria-title"[^>]*>Sur Territoria<\/h2>/);
+    assert.equal((sections[9].match(/role="img"/g) ?? []).length, 1);
+    assert.equal((sections[9].match(/<p\b/g) ?? []).length, 3);
   }
 });
 

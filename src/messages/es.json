@@ -41,8 +41,8 @@
     "purpose": {
       "title": "Nuestro propósito",
       "goals": [
-        "Acompañar a jóvenes que aprenden a defender el agua y el territorio.",
-        "Compartir saberes y fortalecer los vínculos entre comunidades."
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       ]
     },
     "videos": {
@@ -84,6 +84,17 @@
       "image": "Apoyá el programa de la escuela",
       "statement": "Ayudá a la próxima generación a defender sus ríos.",
       "link": "Apoyar la campaña en GoFundMe"
+    },
+    "surterritoria": {
+      "title": "Sur Territoria",
+      "subtitle": "Defensa del territorio, DDHH y de la naturaleza",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      ],
+      "image": "Sur Territoria y sus proyectos",
+      "aboutTitle": "Quiénes somos",
+      "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
     },
     "gallery": {
       "title": "Explorá el lugar",

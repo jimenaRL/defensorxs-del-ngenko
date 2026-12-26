@@ -104,6 +104,25 @@ export default async function HomePage() {
         <h2 id="gallery-title" className="mb-6 text-3xl font-bold">{home.gallery.title}</h2>
         <PlaceGallery gallery={home.gallery} imagePlaceholder={home.imagePlaceholder} />
       </section>
+
+      <section aria-labelledby="surterritoria-title">
+        <div className="py-10 sm:px-8 sm:py-14">
+          <h2 id="surterritoria-title" className="text-3xl font-bold sm:text-4xl">{home.surterritoria.title}</h2>
+          <h3 className="mt-4 text-xl font-bold sm:text-2xl">{home.surterritoria.subtitle}</h3>
+          <div className="mt-8 max-w-3xl space-y-4">
+            {home.surterritoria.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <div className="mt-10 grid items-end gap-8 md:grid-cols-[3fr_4fr]">
+            <div className="[&>div]:aspect-square">
+              <MediaPlaceholder label={home.surterritoria.image} placeholder={home.imagePlaceholder} shade="medium" />
+            </div>
+            <div className="bg-black p-6 text-white-to-grey-1 sm:p-8">
+              <h3 className="text-xl font-bold">{home.surterritoria.aboutTitle}</h3>
+              <p className="mt-6">{home.surterritoria.aboutText}</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
