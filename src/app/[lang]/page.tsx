@@ -15,12 +15,23 @@ export default async function HomePage() {
   const { home } = await getCurrentMessages();
   return (
     <div className={`${styles.sections} space-y-16 sm:space-y-24`}>
-      <section className="grid items-center gap-8 md:grid-cols-2">
+      <section className="grid items-center gap-8 md:grid-cols-[1.4fr_2fr]">
         <div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{home.title}</h1>
           <p className="mt-4 max-w-2xl text-lg">{home.description}</p>
+          <p className="mt-4 max-w-2xl text-lg">{home.introduction.schoolParagraph}</p>
+          <h2 className="mt-10 text-3xl font-bold">{home.introduction.placeTitle}</h2>
+          {home.introduction.placeParagraphs.map((paragraph) => (
+            <p key={paragraph} className="mt-4 max-w-2xl text-lg">{paragraph}</p>
+          ))}
         </div>
-        <MediaPlaceholder label={home.introductionVideo} placeholder={home.videoPlaceholder} />
+        <div className="grid grid-cols-2 items-center gap-4">
+          <MediaPlaceholder label={home.introduction.images.center} placeholder={home.imagePlaceholder} portrait shade="medium" />
+          <div className="grid gap-4">
+            <MediaPlaceholder label={home.introduction.images.top} placeholder={home.imagePlaceholder} portrait />
+            <MediaPlaceholder label={home.introduction.images.bottom} placeholder={home.imagePlaceholder} portrait shade="dark" />
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="purpose-title">

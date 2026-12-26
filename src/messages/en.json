@@ -22,10 +22,22 @@
   },
   "home": {
     "title": "Ngenko defenders school",
-    "description": "Discover the school and its initiatives to defend territory.",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     "videoPlaceholder": "Video placeholder",
     "imagePlaceholder": "Image placeholder",
-    "introductionVideo": "Introduction to the school",
+    "introduction": {
+      "schoolParagraph": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "placeTitle": "Curacautín",
+      "placeParagraphs": [
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      ],
+      "images": {
+        "center": "The school and its territory",
+        "top": "The landscape of Curacautín",
+        "bottom": "Water and community"
+      }
+    },
     "purpose": {
       "title": "Our purpose",
       "goals": [

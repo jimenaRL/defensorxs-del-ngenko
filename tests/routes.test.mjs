@@ -89,7 +89,9 @@ test("home renders the requested sections and media placeholders in each languag
     const sections = [...main.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)].map((match) => match[1]);
     assert.equal(sections.length, 9, locale);
     assert.match(sections[0], /<h1\b/);
-    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 1);
+    assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
+    assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
+    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 3);
     assert.match(sections[1], /id="purpose-title"/);
     assert.equal((sections[1].match(/<p\b/g) ?? []).length, 2);
     assert.match(sections[2], /id="home-videos-title"/);

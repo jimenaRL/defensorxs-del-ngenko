@@ -1,14 +1,22 @@
 type Props = {
   label: string;
   placeholder: string;
+  portrait?: boolean;
+  shade?: "light" | "medium" | "dark";
 };
 
-export default function MediaPlaceholder({ label, placeholder }: Props) {
+const shades = {
+  light: "bg-white-to-grey-2 text-black",
+  medium: "bg-white-to-grey-5 text-black",
+  dark: "bg-black text-white-to-grey-1",
+};
+
+export default function MediaPlaceholder({ label, placeholder, portrait = false, shade = "light" }: Props) {
   return (
     <div
       role="img"
       aria-label={`${placeholder}: ${label}`}
-      className="flex aspect-video w-full flex-col items-center justify-center gap-2 border border-white-to-grey-4 bg-white-to-grey-2 p-4 text-center text-black"
+      className={`flex w-full flex-col items-center justify-center gap-2 border border-white-to-grey-4 p-4 text-center ${portrait ? "aspect-[4/5]" : "aspect-video"} ${shades[shade]}`}
     >
       <span aria-hidden="true" className="text-sm font-bold uppercase tracking-wider">
         {placeholder}
