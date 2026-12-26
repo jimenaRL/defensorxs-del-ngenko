@@ -105,8 +105,27 @@ test("the header keeps the site title as the home link, not a navigation item", 
     assert.ok(header);
     assert.ok(nav);
     assert.ok(header.includes(`href="/${locale}"`));
+    assert.match(nav, /<button\b[^>]*aria-expanded="false"[^>]*aria-controls="header-navigation"/);
     const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
     assert.deepEqual(links, ["/escuela", "/videos", "/ediciones", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
+  }
+});
+
+test("the header identifies the current page or section", async () => {
+  for (const [path, href, current] of [
+    ["/es", "/es", "page"],
+    ["/es/videos", "/es/videos", "page"],
+    ["/es/ediciones/edicion-1", "/es/ediciones", "location"],
+  ]) {
+    const response = await fetch(`${origin}${path}`);
+    const html = await response.text();
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(header);
+    const active = [...header.matchAll(/<a\b([^>]*)>/g)]
+      .filter((match) => /\baria-current=/.test(match[1]));
+    assert.equal(active.length, 1, path);
+    assert.ok(active[0][1].includes(`href="${href}"`), path);
+    assert.ok(active[0][1].includes(`aria-current="${current}"`), path);
   }
 });
 
