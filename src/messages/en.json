@@ -22,7 +22,89 @@
   },
   "home": {
     "title": "Ngenko defenders school",
-    "description": "Discover the school and its initiatives to defend territory."
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "videoPlaceholder": "Video placeholder",
+    "imagePlaceholder": "Image placeholder",
+    "introduction": {
+      "schoolParagraph": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "placeTitle": "Curacautín",
+      "placeParagraphs": [
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      ],
+      "images": {
+        "center": "The school and its territory",
+        "top": "The landscape of Curacautín",
+        "bottom": "Water and community"
+      }
+    },
+    "purpose": {
+      "title": "Our purpose",
+      "goals": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
+    },
+    "videos": {
+      "title": "School Videos",
+      "items": [
+        { "title": "Video A", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video B", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video C", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video D", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video E", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video F", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] }
+      ]
+    },
+    "context": {
+      "title": "A territory shaped by water",
+      "description": "Around Curacautín in La Araucanía, Chile, rivers connect Mapuche communities and the Andean landscape. Volcanic activity and water have shaped the mountains over time, and native forests include araucaria trees. Generations have built relationships and shared knowledge here.",
+      "images": ["Rivers and water", "Mountains and landscape", "Communities and territory"]
+    },
+    "pressures": {
+      "title": "Current pressures",
+      "image": "Pressures on rivers and territory",
+      "text": "Water and territory face growing pressures. Defending rivers also means listening to communities and protecting the relationships that sustain life."
+    },
+    "importance": {
+      "title": "Why the school matters",
+      "description": "The school brings young people together to share knowledge, strengthen their voices and care for the rivers and territories they call home."
+    },
+    "presentation": {
+      "title": "Meet the school",
+      "introduction": "Explore the ideas and relationships at the heart of the school.",
+      "image": "Learning together at the school",
+      "topics": [
+        { "title": "The territory", "paragraphs": ["Learning begins with the places that sustain life.", "Rivers and communities are connected."] },
+        { "title": "Shared learning", "paragraphs": ["The school creates space to share knowledge.", "Young people learn with and from one another."] },
+        { "title": "Collective action", "paragraphs": ["Caring for water is a shared responsibility.", "Together, we can support the next generation of defenders."] }
+      ]
+    },
+    "programme": {
+      "image": "Support the school programme",
+      "statement": "Help the next generation defend their rivers.",
+      "link": "Support the GoFundMe campaign"
+    },
+    "surterritoria": {
+      "title": "Sur Territoria",
+      "subtitle": "Defending territory, human rights and nature",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      ],
+      "image": "Sur Territoria and its projects",
+      "aboutTitle": "Who we are",
+      "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+    },
+    "gallery": {
+      "title": "Explore the place",
+      "previous": "Previous image",
+      "next": "Next image",
+      "select": "Select image",
+      "open": "View full size",
+      "close": "Close full-size view",
+      "images": ["River", "Mountains", "Forest", "Water", "Community", "Territory"]
+    }
   },
   "videos": {
     "title": "Videos",

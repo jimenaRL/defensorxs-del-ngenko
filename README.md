@@ -15,5 +15,14 @@ Edit page copy, navigation labels, metadata, and error messages in
 Shared navigation and edition slugs live in `src/data/`; reusable components
 are in `src/components/`.
 
+The home page's section text, media placeholder labels, accordion topics, and
+gallery captions are in the `home` object of each language file. The media
+placeholders do not load videos or images.
+
+Store website videos in `public/media/videos/`; they are served from
+`/media/videos/` (for example, `public/media/videos/example.mp4` is available
+at `/media/videos/example.mp4`). Video files in this folder are ignored by Git
+and must be provided separately when deploying.
+
 Styling uses Tailwind CSS. The permitted grayscale palette is defined in
 `src/app/globals.css`; use its `white-to-grey-*` utilities and black for text.

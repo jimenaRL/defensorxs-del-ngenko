@@ -22,7 +22,89 @@
   },
   "home": {
     "title": "Escuela Defensorxs del Ngenko",
-    "description": "Conocé la escuela y sus propuestas de defensa del territorio."
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "videoPlaceholder": "Video pendiente",
+    "imagePlaceholder": "Imagen pendiente",
+    "introduction": {
+      "schoolParagraph": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "placeTitle": "Curacautín",
+      "placeParagraphs": [
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      ],
+      "images": {
+        "center": "La escuela y el territorio",
+        "top": "Paisaje de Curacautín",
+        "bottom": "Agua y comunidad"
+      }
+    },
+    "purpose": {
+      "title": "Nuestro propósito",
+      "goals": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
+    },
+    "videos": {
+      "title": "Videos de la Escuela",
+      "items": [
+        { "title": "Video A", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video B", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video C", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video D", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video E", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video F", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] }
+      ]
+    },
+    "context": {
+      "title": "Un territorio moldeado por el agua",
+      "description": "En torno a Curacautín, en La Araucanía, Chile, los ríos conectan a las comunidades mapuche con el paisaje andino. La actividad volcánica y el agua han moldeado las montañas a lo largo del tiempo, y los bosques nativos incluyen araucarias. Generaciones han construido vínculos y compartido saberes aquí.",
+      "images": ["Ríos y agua", "Montañas y paisaje", "Comunidades y territorio"]
+    },
+    "pressures": {
+      "title": "Presiones actuales",
+      "image": "Presiones sobre los ríos y el territorio",
+      "text": "El agua y el territorio enfrentan presiones crecientes. Defender los ríos también significa escuchar a las comunidades y proteger los vínculos que sostienen la vida."
+    },
+    "importance": {
+      "title": "Por qué importa la escuela",
+      "description": "La escuela reúne a jóvenes para compartir saberes, fortalecer sus voces y cuidar los ríos y territorios que habitan."
+    },
+    "presentation": {
+      "title": "Conocé la escuela",
+      "introduction": "Explorá las ideas y los vínculos que están en el corazón de la escuela.",
+      "image": "Aprender juntxs en la escuela",
+      "topics": [
+        { "title": "El territorio", "paragraphs": ["El aprendizaje comienza en los lugares que sostienen la vida.", "Los ríos y las comunidades están conectados."] },
+        { "title": "Aprendizaje compartido", "paragraphs": ["La escuela crea espacios para compartir saberes.", "Las y los jóvenes aprenden juntxs y entre sí."] },
+        { "title": "Acción colectiva", "paragraphs": ["Cuidar el agua es una responsabilidad compartida.", "Juntxs podemos acompañar a una nueva generación de defensorxs."] }
+      ]
+    },
+    "programme": {
+      "image": "Apoyá el programa de la escuela",
+      "statement": "Ayudá a la próxima generación a defender sus ríos.",
+      "link": "Apoyar la campaña en GoFundMe"
+    },
+    "surterritoria": {
+      "title": "Sur Territoria",
+      "subtitle": "Defensa del territorio, DDHH y de la naturaleza",
+      "paragraphs": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      ],
+      "image": "Sur Territoria y sus proyectos",
+      "aboutTitle": "Quiénes somos",
+      "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+    },
+    "gallery": {
+      "title": "Explorá el lugar",
+      "previous": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "select": "Seleccionar imagen",
+      "open": "Ver en tamaño completo",
+      "close": "Cerrar vista en tamaño completo",
+      "images": ["Río", "Montañas", "Bosque", "Agua", "Comunidad", "Territorio"]
+    }
   },
   "videos": {
     "title": "Videos",

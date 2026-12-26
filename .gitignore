@@ -20,6 +20,10 @@
 # production
 /build
 
+# local video files
+/public/media/videos/*
+!/public/media/videos/.gitkeep
+
 # misc
 .DS_Store
 *.pem
