@@ -23,12 +23,6 @@ export default async function HomePage() {
         <MediaPlaceholder label={home.introductionVideo} placeholder={home.videoPlaceholder} />
       </section>
 
-      <section className="bg-black px-6 py-6 text-center text-white-to-grey-1">
-        <a className={`${styles.announcement} block text-xl font-bold underline sm:text-2xl`} href={campaignUrl}>
-          {home.announcement}
-        </a>
-      </section>
-
       <section aria-labelledby="purpose-title">
         <h2 id="purpose-title" className="text-3xl font-bold">{home.purpose.title}</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
