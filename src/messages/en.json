@@ -22,7 +22,67 @@
   },
   "home": {
     "title": "Ngenko defenders school",
-    "description": "Discover the school and its initiatives to defend territory."
+    "description": "Discover the school and its initiatives to defend territory.",
+    "videoPlaceholder": "Video placeholder",
+    "imagePlaceholder": "Image placeholder",
+    "introductionVideo": "Introduction to the school",
+    "announcement": "Help protect the spirit of water. Support the school’s GoFundMe campaign.",
+    "purpose": {
+      "title": "Our purpose",
+      "goals": [
+        "Support young people as they learn to defend water and territory.",
+        "Share knowledge and strengthen connections between communities."
+      ]
+    },
+    "videos": {
+      "title": "Stories in video",
+      "items": [
+        { "title": "The spirit of water", "lines": ["Meet the spirit of water.", "Learn why rivers matter.", "Hear the call to protect them."] },
+        { "title": "The territory", "lines": ["Explore the territory.", "See the landscapes around the rivers.", "Reflect on their connections."] },
+        { "title": "Community knowledge", "lines": ["Listen to community knowledge.", "Consider what it teaches us.", "Share it with future generations."] },
+        { "title": "Young defenders", "lines": ["Meet young defenders.", "Discover their commitment.", "Support their voices."] },
+        { "title": "Learning together", "lines": ["Discover the school’s approach.", "Learn through shared experiences.", "Build connections together."] },
+        { "title": "Caring for rivers", "lines": ["Look closely at the rivers.", "Understand the need for care.", "Find ways to take part."] }
+      ]
+    },
+    "context": {
+      "title": "A territory shaped by water",
+      "description": "Around Curacautín in La Araucanía, Chile, rivers connect Mapuche communities and the Andean landscape. Volcanic activity and water have shaped the mountains over time, and native forests include araucaria trees. Generations have built relationships and shared knowledge here.",
+      "images": ["Rivers and water", "Mountains and landscape", "Communities and territory"]
+    },
+    "pressures": {
+      "title": "Current pressures",
+      "image": "Pressures on rivers and territory",
+      "text": "Water and territory face growing pressures. Defending rivers also means listening to communities and protecting the relationships that sustain life."
+    },
+    "importance": {
+      "title": "Why the school matters",
+      "description": "The school brings young people together to share knowledge, strengthen their voices and care for the rivers and territories they call home."
+    },
+    "presentation": {
+      "title": "Meet the school",
+      "introduction": "Explore the ideas and relationships at the heart of the school.",
+      "image": "Learning together at the school",
+      "topics": [
+        { "title": "The territory", "paragraphs": ["Learning begins with the places that sustain life.", "Rivers and communities are connected."] },
+        { "title": "Shared learning", "paragraphs": ["The school creates space to share knowledge.", "Young people learn with and from one another."] },
+        { "title": "Collective action", "paragraphs": ["Caring for water is a shared responsibility.", "Together, we can support the next generation of defenders."] }
+      ]
+    },
+    "programme": {
+      "image": "Support the school programme",
+      "statement": "Help the next generation defend their rivers.",
+      "link": "Support the GoFundMe campaign"
+    },
+    "gallery": {
+      "title": "Explore the place",
+      "previous": "Previous image",
+      "next": "Next image",
+      "select": "Select image",
+      "open": "View full size",
+      "close": "Close full-size view",
+      "images": ["River", "Mountains", "Forest", "Water", "Community", "Territory"]
+    }
   },
   "videos": {
     "title": "Videos",

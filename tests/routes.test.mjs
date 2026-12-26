@@ -1,15 +1,21 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:net";
 import { spawn } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { basename, join } from "node:path";
 import { after, before, test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 
 let server;
 let origin;
 let output = "";
+let videoFixtureDirectory;
+const videoFixture = Buffer.from("video fixture for range requests");
 
 before(async () => {
+  videoFixtureDirectory = await mkdtemp(fileURLToPath(new URL("../public/media/videos/route-test-", import.meta.url)));
+  await writeFile(join(videoFixtureDirectory, "fixture.mp4"), videoFixture);
   const listener = createServer();
   await new Promise((resolve, reject) => {
     listener.once("error", reject);
@@ -38,8 +44,9 @@ before(async () => {
   throw new Error(`Next.js did not start:\n${output}`);
 });
 
-after(() => {
+after(async () => {
   server?.kill();
+  if (videoFixtureDirectory) await rm(videoFixtureDirectory, { recursive: true, force: true });
 });
 
 test("each localized route renders on direct requests", async () => {
@@ -72,6 +79,47 @@ test("each localized route renders on direct requests", async () => {
   }
 });
 
+test("home renders the requested sections and media placeholders in each language", async () => {
+  const campaign = "https://www.gofundme.com/f/spirit-of-water-school-mapuche-youth-defend-their-rivers";
+  for (const locale of ["es", "en", "fr"]) {
+    const response = await fetch(`${origin}/${locale}`);
+    const html = await response.text();
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main, locale);
+    const sections = [...main.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)].map((match) => match[1]);
+    assert.equal(sections.length, 10, locale);
+    assert.match(sections[0], /<h1\b/);
+    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 1);
+    assert.ok(sections[1].includes(`href="${campaign}"`));
+    assert.match(sections[2], /id="purpose-title"/);
+    assert.equal((sections[2].match(/<p\b/g) ?? []).length, 2);
+    assert.match(sections[3], /id="home-videos-title"/);
+    const videos = [...sections[3].matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+    assert.equal(videos.length, 6);
+    for (const [, video] of videos) {
+      assert.equal((video.match(/role="img"/g) ?? []).length, 1);
+      assert.equal((video.match(/<span class="block"/g) ?? []).length, 3);
+    }
+    assert.match(sections[4], /id="context-title"/);
+    assert.equal((sections[4].match(/role="img"/g) ?? []).length, 3);
+    assert.match(sections[5], /id="pressures-title"/);
+    assert.equal((sections[5].match(/role="img"/g) ?? []).length, 1);
+    assert.match(sections[6], /id="importance-title"/);
+    assert.match(sections[7], /id="presentation-title"/);
+    assert.equal((sections[7].match(/role="img"/g) ?? []).length, 1);
+    assert.equal((sections[7].match(/aria-expanded="false"/g) ?? []).length, 3);
+    assert.equal((sections[7].match(/<p\b/g) ?? []).length, 7);
+    assert.equal((sections[8].match(/role="img"/g) ?? []).length, 1);
+    assert.ok(sections[8].includes(`href="${campaign}"`));
+    const gallery = sections[9].split("<dialog")[0];
+    assert.match(gallery, /id="gallery-title"/);
+    assert.equal((gallery.match(/role="img"/g) ?? []).length, 6);
+    assert.equal((gallery.match(/aria-pressed=/g) ?? []).length, 6);
+    const labels = [...gallery.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(labels).size, 6);
+  }
+});
+
 test("unprefixed routes select the saved or browser language", async () => {
   for (const [headers, expected] of [
     [{ "accept-language": "fr-CA,fr;q=0.9,en;q=0.8" }, "/fr/ediciones/edicion-1?test=1"],
@@ -84,6 +132,25 @@ test("unprefixed routes select the saved or browser language", async () => {
     assert.equal(location.pathname + location.search, expected);
     assert.match(response.headers.get("cache-control"), /no-store/);
   }
+});
+
+test("video assets are served without locale redirects and support range requests", async () => {
+  const path = `/media/videos/${basename(videoFixtureDirectory)}/fixture.mp4`;
+  const response = await fetch(`${origin}${path}`, { redirect: "manual" });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /^video\/mp4/);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), videoFixture);
+
+  const partial = await fetch(`${origin}${path}`, {
+    headers: { range: "bytes=0-4" },
+    redirect: "manual",
+  });
+  assert.equal(partial.status, 206);
+  assert.equal(partial.headers.get("content-range"), `bytes 0-4/${videoFixture.length}`);
+  assert.deepEqual(Buffer.from(await partial.arrayBuffer()), videoFixture.subarray(0, 5));
+
+  const page = await fetch(`${origin}/videos`, { redirect: "manual" });
+  assert.equal(page.status, 307);
 });
 
 test("localized video pages have no main content", async () => {

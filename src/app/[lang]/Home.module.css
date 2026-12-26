@@ -1,0 +1,37 @@
+.sections > section + section {
+  position: relative;
+}
+
+.sections > section + section::before {
+  position: absolute;
+  top: -2rem;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--color-black);
+  content: "";
+}
+
+@media (min-width: 40rem) {
+  .sections > section + section::before {
+    top: -3rem;
+  }
+}
+
+.announcement {
+  animation: announcement-move 2s ease-in-out 2 alternate;
+}
+
+@keyframes announcement-move {
+  from {
+    transform: translateX(-0.25rem);
+  }
+  to {
+    transform: translateX(0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement {
+    animation: none;
+  }
+}
