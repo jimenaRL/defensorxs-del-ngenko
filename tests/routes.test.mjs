@@ -93,12 +93,21 @@ test("home renders the requested sections and media placeholders in each languag
     assert.match(sections[1], /id="purpose-title"/);
     assert.equal((sections[1].match(/<p\b/g) ?? []).length, 2);
     assert.match(sections[2], /id="home-videos-title"/);
+    const videoHeadings = { es: "Videos de la Escuela", en: "School Videos", fr: "Vidéos de l&#x27;école" };
+    assert.ok(sections[2].includes(`>${videoHeadings[locale]}</h2>`), `video heading for ${locale}`);
     const videos = [...sections[2].matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
     assert.equal(videos.length, 6);
+    const titles = videos.map(([, video]) => video.match(/<h3\b[^>]*>(.*?)<\/h3>/)?.[1]);
+    assert.deepEqual(titles, [..."ABCDEF"].map((letter) => `${locale === "fr" ? "Vidéo" : "Video"} ${letter}`));
+    const descriptionLengths = new Set();
     for (const [, video] of videos) {
       assert.equal((video.match(/role="img"/g) ?? []).length, 1);
       assert.equal((video.match(/<span class="block"/g) ?? []).length, 3);
+      const description = video.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]*>/g, "").trim();
+      assert.match(description, /^Lorem ipsum/);
+      descriptionLengths.add(description.length);
     }
+    assert.equal(descriptionLengths.size, 1, `equal-length video descriptions for ${locale}`);
     assert.match(sections[3], /id="context-title"/);
     assert.equal((sections[3].match(/role="img"/g) ?? []).length, 3);
     assert.match(sections[4], /id="pressures-title"/);

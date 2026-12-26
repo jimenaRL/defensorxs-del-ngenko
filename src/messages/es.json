@@ -34,14 +34,14 @@
       ]
     },
     "videos": {
-      "title": "Historias en video",
+      "title": "Videos de la Escuela",
       "items": [
-        { "title": "El espíritu del agua", "lines": ["Conocé el espíritu del agua.", "Descubrí por qué importan los ríos.", "Escuchá el llamado a protegerlos."] },
-        { "title": "El territorio", "lines": ["Explorá el territorio.", "Mirá los paisajes que rodean los ríos.", "Reflexioná sobre sus vínculos."] },
-        { "title": "Saberes comunitarios", "lines": ["Escuchá los saberes comunitarios.", "Pensá en lo que nos enseñan.", "Compartilos con las próximas generaciones."] },
-        { "title": "Jóvenes defensorxs", "lines": ["Conocé a jóvenes defensorxs.", "Descubrí su compromiso.", "Acompañá sus voces."] },
-        { "title": "Aprender juntxs", "lines": ["Conocé la propuesta de la escuela.", "Aprendé desde experiencias compartidas.", "Construyamos vínculos juntxs."] },
-        { "title": "Cuidar los ríos", "lines": ["Mirá de cerca los ríos.", "Comprendé la necesidad de cuidarlos.", "Descubrí cómo participar."] }
+        { "title": "Video A", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video B", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video C", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video D", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video E", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] },
+        { "title": "Video F", "lines": ["Lorem ipsum dolor sit amet.", "Consectetur adipiscing elit.", "Sed do eiusmod tempor."] }
       ]
     },
     "context": {
