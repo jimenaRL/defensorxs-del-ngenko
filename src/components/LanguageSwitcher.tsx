@@ -23,10 +23,10 @@ export default function LanguageSwitcher({ locale, label, languages }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <label htmlFor="language">{label}</label>{" "}
+    <div>
       <select
         id="language"
+        aria-label={label}
         className="rounded border border-black bg-white-to-grey-1 px-2 py-1 text-black"
         value={locale}
         onChange={(event) => {
