@@ -47,6 +47,7 @@ test("each localized route renders on direct requests", async () => {
     ["", (copy) => copy.home],
     ["/videos", (copy) => copy.videos],
     ["/escuela", (copy) => copy.school],
+    ["/ediciones", (copy) => ({ title: copy.navigation.editions })],
     ["/surterritoria", (copy) => copy.collective],
     ["/ayuda", (copy) => copy.help],
     ["/ediciones/edicion-1", (copy) => copy.editions["edicion-1"]],
@@ -62,7 +63,9 @@ test("each localized route renders on direct requests", async () => {
       const html = await response.text();
       assert.match(html, new RegExp(`<html lang="${locale}"`));
       const copy = getCopy(messages);
-      assert.ok(html.includes(`>${escapeHtml(copy.title)}</h1>`), `heading for /${locale}${path}`);
+      if (path !== "/videos") {
+        assert.ok(html.includes(`>${escapeHtml(copy.title)}</h1>`), `heading for /${locale}${path}`);
+      }
       if (copy.description) assert.ok(html.includes(escapeHtml(copy.description)), `description for /${locale}${path}`);
       assert.ok(html.includes(`<title>${escapeHtml(copy.title)} | ${escapeHtml(messages.metadata.title)}</title>`), `metadata for /${locale}${path}`);
     }
@@ -83,14 +86,14 @@ test("unprefixed routes select the saved or browser language", async () => {
   }
 });
 
-test("localized video index links to all four destinations", async () => {
-  const response = await fetch(`${origin}/fr/videos`);
-  const html = await response.text();
-  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-  assert.ok(main);
-  assert.match(main, /Vidéos/);
-  const links = [...main.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(links, ["/fr/ediciones/edicion-1", "/fr/ediciones/edicion-2", "/fr/escuela", "/fr/surterritoria"]);
+test("localized video pages have no main content", async () => {
+  for (const locale of ["es", "en", "fr"]) {
+    const response = await fetch(`${origin}/${locale}/videos`);
+    const html = await response.text();
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+    assert.ok(main, `main element for ${locale}`);
+    assert.equal(main[1].replace(/<!--[\s\S]*?-->/g, "").trim(), "", `empty main content for ${locale}`);
+  }
 });
 
 test("the header keeps the site title as the home link, not a navigation item", async () => {
@@ -103,7 +106,7 @@ test("the header keeps the site title as the home link, not a navigation item", 
     assert.ok(nav);
     assert.ok(header.includes(`href="/${locale}"`));
     const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(links, ["/videos", "/escuela", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
+    assert.deepEqual(links, ["/escuela", "/videos", "/ediciones", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
   }
 });
 
