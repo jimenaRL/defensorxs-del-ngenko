@@ -57,14 +57,9 @@
       ]
     },
     "context": {
-      "title": "Un territorio moldeado por el agua",
-      "description": "En torno a Curacautín, en La Araucanía, Chile, los ríos conectan a las comunidades mapuche con el paisaje andino. La actividad volcánica y el agua han moldeado las montañas a lo largo del tiempo, y los bosques nativos incluyen araucarias. Generaciones han construido vínculos y compartido saberes aquí.",
+      "title": "Context",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
       "images": ["Ríos y agua", "Montañas y paisaje", "Comunidades y territorio"]
-    },
-    "pressures": {
-      "title": "Presiones actuales",
-      "image": "Presiones sobre los ríos y el territorio",
-      "text": "El agua y el territorio enfrentan presiones crecientes. Defender los ríos también significa escuchar a las comunidades y proteger los vínculos que sostienen la vida."
     },
     "importance": {
       "title": "Por qué importa la escuela",

@@ -57,14 +57,9 @@
       ]
     },
     "context": {
-      "title": "A territory shaped by water",
-      "description": "Around Curacautín in La Araucanía, Chile, rivers connect Mapuche communities and the Andean landscape. Volcanic activity and water have shaped the mountains over time, and native forests include araucaria trees. Generations have built relationships and shared knowledge here.",
+      "title": "Context",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
       "images": ["Rivers and water", "Mountains and landscape", "Communities and territory"]
-    },
-    "pressures": {
-      "title": "Current pressures",
-      "image": "Pressures on rivers and territory",
-      "text": "Water and territory face growing pressures. Defending rivers also means listening to communities and protecting the relationships that sustain life."
     },
     "importance": {
       "title": "Why the school matters",

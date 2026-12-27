@@ -68,14 +68,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="pressures-title" className="grid items-center gap-8 md:grid-cols-2">
-        <MediaPlaceholder label={home.pressures.image} placeholder={home.imagePlaceholder} />
-        <div>
-          <h2 id="pressures-title" className="text-3xl font-bold">{home.pressures.title}</h2>
-          <p className="mt-4 text-xl font-bold">{home.pressures.text}</p>
-        </div>
-      </section>
-
       <section aria-labelledby="importance-title" className="bg-white-to-grey-2 p-6 sm:p-10">
         <h2 id="importance-title" className="text-3xl font-bold sm:text-4xl">{home.importance.title}</h2>
         <p className="mt-4 max-w-3xl text-lg">{home.importance.description}</p>

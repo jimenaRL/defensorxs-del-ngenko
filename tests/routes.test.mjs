@@ -87,7 +87,7 @@ test("home renders the requested sections and media placeholders in each languag
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main, locale);
     const sections = [...main.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)].map((match) => match[1]);
-    assert.equal(sections.length, 10, locale);
+    assert.equal(sections.length, 9, locale);
     assert.match(sections[0], /<h1\b/);
     assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
     assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
@@ -112,24 +112,22 @@ test("home renders the requested sections and media placeholders in each languag
     assert.equal(descriptionLengths.size, 1, `equal-length video descriptions for ${locale}`);
     assert.match(sections[3], /id="context-title"/);
     assert.equal((sections[3].match(/role="img"/g) ?? []).length, 3);
-    assert.match(sections[4], /id="pressures-title"/);
-    assert.equal((sections[4].match(/role="img"/g) ?? []).length, 1);
-    assert.match(sections[5], /id="importance-title"/);
-    assert.match(sections[6], /id="presentation-title"/);
+    assert.match(sections[4], /id="importance-title"/);
+    assert.match(sections[5], /id="presentation-title"/);
+    assert.equal((sections[5].match(/role="img"/g) ?? []).length, 1);
+    assert.equal((sections[5].match(/aria-expanded="false"/g) ?? []).length, 3);
+    assert.equal((sections[5].match(/<p\b/g) ?? []).length, 7);
     assert.equal((sections[6].match(/role="img"/g) ?? []).length, 1);
-    assert.equal((sections[6].match(/aria-expanded="false"/g) ?? []).length, 3);
-    assert.equal((sections[6].match(/<p\b/g) ?? []).length, 7);
-    assert.equal((sections[7].match(/role="img"/g) ?? []).length, 1);
-    assert.ok(sections[7].includes(`href="${campaign}"`));
-    const gallery = sections[8].split("<dialog")[0];
+    assert.ok(sections[6].includes(`href="${campaign}"`));
+    const gallery = sections[7].split("<dialog")[0];
     assert.match(gallery, /id="gallery-title"/);
     assert.equal((gallery.match(/role="img"/g) ?? []).length, 6);
     assert.equal((gallery.match(/aria-pressed=/g) ?? []).length, 6);
     const labels = [...gallery.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(labels).size, 6);
-    assert.match(sections[9], /<h2\b[^>]*id="surterritoria-title"[^>]*>Sur Territoria<\/h2>/);
-    assert.equal((sections[9].match(/role="img"/g) ?? []).length, 1);
-    assert.equal((sections[9].match(/<p\b/g) ?? []).length, 3);
+    assert.match(sections[8], /<h2\b[^>]*id="surterritoria-title"[^>]*>Sur Territoria<\/h2>/);
+    assert.equal((sections[8].match(/role="img"/g) ?? []).length, 1);
+    assert.equal((sections[8].match(/<p\b/g) ?? []).length, 3);
   }
 });
 
