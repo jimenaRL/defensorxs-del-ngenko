@@ -57,7 +57,7 @@
       ]
     },
     "context": {
-      "title": "Context",
+      "title": "Contexte",
       "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
       "images": ["Rivières et eau", "Montagnes et paysage", "Communautés et territoire"]
     },
@@ -66,7 +66,7 @@
       "description": "L'école réunit les jeunes pour partager les savoirs, faire entendre leurs voix et prendre soin des rivières et des territoires où ils vivent."
     },
     "presentation": {
-      "title": "Découvrez l'école",
+      "title": "Notre Projet pédagogique",
       "introduction": "Explorez les idées et les liens au cœur de l'école.",
       "image": "Apprendre ensemble à l'école",
       "topics": [
