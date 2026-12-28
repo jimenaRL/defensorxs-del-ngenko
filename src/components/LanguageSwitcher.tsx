@@ -19,7 +19,7 @@ export default function LanguageSwitcher({ locale, label, languages }: Props) {
     const segments = url.pathname.split("/");
     segments[1] = nextLocale;
     url.pathname = segments.join("/");
-    router.push(`${url.pathname}${url.search}${url.hash}`);
+    router.push(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
   }
 
   return (
