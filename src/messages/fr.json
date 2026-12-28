@@ -63,7 +63,7 @@
     },
     "importance": {
       "title": "Pourquoi l'école est importante",
-      "description": "L'école réunit les jeunes pour partager les savoirs, faire entendre leurs voix et prendre soin des rivières et des territoires où ils vivent."
+      "description": "Explication."
     },
     "presentation": {
       "title": "Notre Projet pédagogique",
@@ -77,11 +77,11 @@
     },
     "programme": {
       "image": "Soutenir le programme de l'école",
-      "statement": "Aidez la prochaine génération à défendre ses rivières.",
+      "statement": "Aidez la prochaine génération à défendre l'eau et les rivières.",
       "link": "Soutenir la campagne GoFundMe"
     },
     "gallery": {
-      "title": "Découvrez le lieu",
+      "title": "Notre territoire",
       "previous": "Image précédente",
       "next": "Image suivante",
       "select": "Sélectionner l'image",
