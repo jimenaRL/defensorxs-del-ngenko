@@ -38,7 +38,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         >
           {children}
         </main>
-        <Footer text={messages.footer} />
+        <Footer text={messages.footer} locale={lang} />
       </body>
     </html>
   );
