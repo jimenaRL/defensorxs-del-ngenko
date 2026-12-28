@@ -48,7 +48,7 @@ export default async function HomePage() {
         <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {home.videos.items.map((video) => (
             <article key={video.title}>
-              <MediaPlaceholder label={video.title} placeholder={home.videoPlaceholder} />
+              <MediaPlaceholder label={video.title} placeholder={home.videoPlaceholder} type="video" />
               <h3 className="mt-4 text-xl font-bold">{video.title}</h3>
               <p className="mt-2">
                 {video.lines.map((line) => <span className="block" key={line}>{line}{" "}</span>)}

@@ -79,6 +79,20 @@ test("each localized route renders on direct requests", async () => {
   }
 });
 
+test("image placeholders show a decorative camera icon without changing video placeholders", async () => {
+  const response = await fetch(`${origin}/es`);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const image = html.match(/<div role="img" aria-label="Imagen pendiente: La escuela y el territorio"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  const video = html.match(/<div role="img" aria-label="Video pendiente: Video A"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(image);
+  assert.match(image, /<svg aria-hidden="true"[^>]*>/);
+  assert.doesNotMatch(image, />Imagen pendiente<\/span>/);
+  assert.ok(video);
+  assert.doesNotMatch(video, /<svg\b/);
+  assert.match(video, />Video pendiente<\/span>/);
+});
+
 test("home renders the requested sections and media placeholders in each language", async () => {
   const campaign = "https://www.gofundme.com/f/spirit-of-water-school-mapuche-youth-defend-their-rivers";
   for (const locale of ["es", "en", "fr"]) {
