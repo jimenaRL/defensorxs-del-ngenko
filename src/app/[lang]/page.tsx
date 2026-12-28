@@ -1,5 +1,5 @@
 import MediaPlaceholder from "@/components/MediaPlaceholder";
-import PlaceGallery from "@/components/PlaceGallery";
+import PlaceTerritory from "@/components/PlaceTerritory";
 import SchoolAccordion from "@/components/SchoolAccordion";
 import { getCurrentMessages } from "@/lib/messages";
 import styles from "./Home.module.css";
@@ -92,9 +92,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="gallery-title">
-        <h2 id="gallery-title" className="mb-6 text-3xl font-bold">{home.gallery.title}</h2>
-        <PlaceGallery gallery={home.gallery} imagePlaceholder={home.imagePlaceholder} />
+      <section aria-labelledby="territory-title">
+        <h2 id="territory-title" className="mb-6 text-3xl font-bold">{home.territory.title}</h2>
+        <PlaceTerritory territory={home.territory} imagePlaceholder={home.imagePlaceholder} />
       </section>
 
     </div>

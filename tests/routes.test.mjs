@@ -119,11 +119,11 @@ test("home renders the requested sections and media placeholders in each languag
     assert.equal((sections[5].match(/<p\b/g) ?? []).length, 7);
     assert.equal((sections[6].match(/role="img"/g) ?? []).length, 1);
     assert.ok(sections[6].includes(`href="${campaign}"`));
-    const gallery = sections[7].split("<dialog")[0];
-    assert.match(gallery, /id="gallery-title"/);
-    assert.equal((gallery.match(/role="img"/g) ?? []).length, 6);
-    assert.equal((gallery.match(/aria-pressed=/g) ?? []).length, 6);
-    const labels = [...gallery.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
+    const territory = sections[7].split("<dialog")[0];
+    assert.match(territory, /id="territory-title"/);
+    assert.equal((territory.match(/role="img"/g) ?? []).length, 6);
+    assert.equal((territory.match(/aria-pressed=/g) ?? []).length, 6);
+    const labels = [...territory.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(labels).size, 6);
     assert.match(sections[8], /<h2\b[^>]*id="surterritoria-title"[^>]*>Sur Territoria<\/h2>/);
     assert.equal((sections[8].match(/role="img"/g) ?? []).length, 1);
