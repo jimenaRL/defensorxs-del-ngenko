@@ -90,15 +90,6 @@
       "images": ["Río", "Montañas", "Bosque", "Agua", "Comunidad", "Territorio"]
     }
   },
-  "videos": {
-    "title": "Videos",
-    "cards": {
-      "edition1": { "title": "Edición 1", "description": "Primera actividad" },
-      "edition2": { "title": "Edición 2", "description": "Segunda actividad" },
-      "school": { "title": "La escuela", "description": "Pedagogía y propuestas" },
-      "collective": { "title": "Sur Territoria", "description": "Presentación del colectivo" }
-    }
-  },
   "collective": {
     "title": "Sur Territoria",
     "subtitle": "Defensa del territorio, DDHH y de la naturaleza",

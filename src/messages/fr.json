@@ -90,15 +90,6 @@
       "images": ["Rivière", "Montagnes", "Forêt", "Eau", "Communauté", "Territoire"]
     }
   },
-  "videos": {
-    "title": "Vidéos",
-    "cards": {
-      "edition1": { "title": "Édition 1", "description": "Première activité" },
-      "edition2": { "title": "Édition 2", "description": "Deuxième activité" },
-      "school": { "title": "L'école", "description": "Pédagogie et initiatives" },
-      "collective": { "title": "Sur Territoria", "description": "Présentation du collectif" }
-    }
-  },
   "collective": {
     "title": "Sur Territoria",
     "subtitle": "Défense du territoire, des droits humains et de la nature",

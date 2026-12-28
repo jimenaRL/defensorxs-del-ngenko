@@ -90,15 +90,6 @@
       "images": ["River", "Mountains", "Forest", "Water", "Community", "Territory"]
     }
   },
-  "videos": {
-    "title": "Videos",
-    "cards": {
-      "edition1": { "title": "Edition 1", "description": "First activity" },
-      "edition2": { "title": "Edition 2", "description": "Second activity" },
-      "school": { "title": "The school", "description": "Pedagogy and initiatives" },
-      "collective": { "title": "Sur Territoria", "description": "About the collective" }
-    }
-  },
   "collective": {
     "title": "Sur Territoria",
     "subtitle": "Defending territory, human rights and nature",
