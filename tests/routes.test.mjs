@@ -79,7 +79,7 @@ test("each localized route renders on direct requests", async () => {
   }
 });
 
-test("image placeholders show a decorative camera icon without changing video placeholders", async () => {
+test("media placeholders show decorative icons while retaining accessible labels", async () => {
   const response = await fetch(`${origin}/es`);
   assert.equal(response.status, 200);
   const html = await response.text();
@@ -89,8 +89,9 @@ test("image placeholders show a decorative camera icon without changing video pl
   assert.match(image, /<svg aria-hidden="true"[^>]*>/);
   assert.doesNotMatch(image, />Imagen pendiente<\/span>/);
   assert.ok(video);
-  assert.doesNotMatch(video, /<svg\b/);
-  assert.match(video, />Video pendiente<\/span>/);
+  assert.match(video, /<svg aria-hidden="true"[^>]*>/);
+  assert.doesNotMatch(video, />Video pendiente<\/span>/);
+  assert.match(video, />Video A<\/span>/);
 });
 
 test("home renders the requested sections and media placeholders in each language", async () => {
@@ -101,7 +102,7 @@ test("home renders the requested sections and media placeholders in each languag
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main, locale);
     const sections = [...main.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)].map((match) => match[1]);
-    assert.equal(sections.length, 9, locale);
+    assert.equal(sections.length, 8, locale);
     assert.match(sections[0], /<h1\b/);
     assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
     assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
@@ -139,9 +140,6 @@ test("home renders the requested sections and media placeholders in each languag
     assert.equal((territory.match(/aria-pressed=/g) ?? []).length, 6);
     const labels = [...territory.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(labels).size, 6);
-    assert.match(sections[8], /<h2\b[^>]*id="surterritoria-title"[^>]*>Sur Territoria<\/h2>/);
-    assert.equal((sections[8].match(/role="img"/g) ?? []).length, 1);
-    assert.equal((sections[8].match(/<p\b/g) ?? []).length, 3);
   }
 });
 
