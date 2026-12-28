@@ -115,7 +115,11 @@
       "description": "Deuxième activité de l'École des défenseurs du Ngenko."
     }
   },
-  "footer": "Ngenko",
+  "footer": {
+    "school": "L'École des défenseurs du Ngenko",
+    "collective": "Sur Territoria",
+    "year": "2027"
+  },
   "notFound": {
     "title": "Page introuvable",
     "description": "Nous n'avons pas trouvé cette page.",

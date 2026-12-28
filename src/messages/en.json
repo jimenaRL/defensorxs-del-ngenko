@@ -115,7 +115,11 @@
       "description": "Second activity of Ngenko defenders school."
     }
   },
-  "footer": "Ngenko",
+  "footer": {
+    "school": "Ngenko defenders school",
+    "collective": "Sur Territoria",
+    "year": "2027"
+  },
   "notFound": {
     "title": "Page not found",
     "description": "We couldn't find this page.",
