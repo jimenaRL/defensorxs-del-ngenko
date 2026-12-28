@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
@@ -28,12 +29,19 @@ export default function Footer({ text, locale }: { text: FooterText; locale: Loc
     <footer className="border-t border-white-to-grey-3 bg-white-to-grey-1 px-4 py-6 text-black">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs sm:text-base">
         <a
-          className="justify-self-start"
+          className="flex items-center gap-2 justify-self-start"
           href="https://surterritoria.org/"
           target="_blank"
           rel="noreferrer"
         >
-          {text.collective}
+          <Image
+            src="/media/images/sur_territoria_logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0"
+          />
+          <span>{text.collective}</span>
         </a>
         <Link className="text-center" href={homeHref} onClick={handleSchoolLinkClick}>
           {text.school}
