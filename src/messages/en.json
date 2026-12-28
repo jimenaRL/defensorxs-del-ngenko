@@ -80,17 +80,6 @@
       "statement": "Help the next generation defend their rivers.",
       "link": "Support the GoFundMe campaign"
     },
-    "surterritoria": {
-      "title": "Sur Territoria",
-      "subtitle": "Defending territory, human rights and nature",
-      "paragraphs": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-      ],
-      "image": "Sur Territoria and its projects",
-      "aboutTitle": "Who we are",
-      "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-    },
     "gallery": {
       "title": "Explore the place",
       "previous": "Previous image",
@@ -116,7 +105,14 @@
   },
   "collective": {
     "title": "Sur Territoria",
-    "description": "An introduction to the Sur Territoria collective and its work with territories."
+    "subtitle": "Defending territory, human rights and nature",
+    "paragraphs": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    ],
+    "image": "Sur Territoria and its projects",
+    "aboutTitle": "Who we are",
+    "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
   },
   "help": {
     "title": "How to help",

@@ -80,17 +80,6 @@
       "statement": "Aidez la prochaine génération à défendre ses rivières.",
       "link": "Soutenir la campagne GoFundMe"
     },
-    "surterritoria": {
-      "title": "Sur Territoria",
-      "subtitle": "Défense du territoire, des droits humains et de la nature",
-      "paragraphs": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-      ],
-      "image": "Sur Territoria et ses projets",
-      "aboutTitle": "Qui sommes-nous",
-      "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-    },
     "gallery": {
       "title": "Découvrez le lieu",
       "previous": "Image précédente",
@@ -116,7 +105,14 @@
   },
   "collective": {
     "title": "Sur Territoria",
-    "description": "Présentation du collectif Sur Territoria et de son travail territorial."
+    "subtitle": "Défense du territoire, des droits humains et de la nature",
+    "paragraphs": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    ],
+    "image": "Sur Territoria et ses projets",
+    "aboutTitle": "Qui sommes-nous",
+    "aboutText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
   },
   "help": {
     "title": "Comment aider",
