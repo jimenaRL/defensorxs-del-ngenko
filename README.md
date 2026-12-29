@@ -7,8 +7,8 @@ changes.
 Each page has a language-prefixed URL, such as `/es`, `/en/ayuda`,
 or `/fr/ediciones/edicion-1`. Unprefixed routes redirect to the saved language
 selection or the browser's preferred supported language, with Spanish as the
-fallback. The navigation language selector preserves the current path, query,
-and fragment, and remembers the selection for one year.
+fallback. The ES, EN, and FR language buttons preserve the current path, query,
+and fragment, and remember the selection for one year.
 
 Edit page copy, navigation labels, metadata, and error messages in
 `src/messages/es.json`, `src/messages/en.json`, and `src/messages/fr.json`.

@@ -197,6 +197,22 @@ test("the header keeps the site title as the home link, not a navigation item", 
   }
 });
 
+test("the language switcher shows each language and marks the active one", async () => {
+  for (const locale of ["es", "en", "fr"]) {
+    const response = await fetch(`${origin}/${locale}`);
+    const html = await response.text();
+    const group = html.match(/<div\b[^>]*role="group"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(group, locale);
+    const buttons = [...group.matchAll(/<button\b([^>]*)>([^<]+)<\/button>/g)];
+    assert.equal(buttons.length, 3, locale);
+    for (const [index, language] of ["es", "en", "fr"].entries()) {
+      assert.match(buttons[index][1], new RegExp(`\\blang="${language}"`));
+      assert.match(buttons[index][1], new RegExp(`\\baria-pressed="${language === locale}"`));
+      assert.equal(buttons[index][2], language.toUpperCase());
+    }
+  }
+});
+
 test("the header identifies the current page or section", async () => {
   for (const [path, href, current] of [
     ["/es", "/es", "page"],
@@ -211,6 +227,10 @@ test("the header identifies the current page or section", async () => {
     assert.equal(active.length, 1, path);
     assert.ok(active[0][1].includes(`href="${href}"`), path);
     assert.ok(active[0][1].includes(`aria-current="${current}"`), path);
+    const classes = active[0][1].match(/\bclass="([^"]*)"/)?.[1].split(/\s+/);
+    assert.ok(classes, path);
+    assert.ok(!classes.includes("underline"), path);
+    assert.ok(classes.includes("hover:no-underline"), path);
   }
 });
 

@@ -17,7 +17,7 @@ export function HeaderHomeLink({ locale, siteName }: { locale: Locale; siteName:
 
   return (
     <Link
-      className={`justify-self-start text-xl font-bold hover:underline${isHome ? " underline" : ""}`}
+      className={`justify-self-start text-xl font-bold ${isHome ? "no-underline hover:no-underline" : "hover:underline"}`}
       href={`/${locale}`}
       aria-current={isHome ? "page" : undefined}
     >
@@ -49,7 +49,7 @@ function NavigationMenu({ locale, messages, pathname }: Props & { pathname: stri
       <button
         ref={button}
         type="button"
-        className="ml-auto block rounded border border-black px-3 py-1 md:hidden"
+        className="ml-auto block rounded border border-current px-3 py-1 md:hidden"
         aria-expanded={open}
         aria-controls="header-navigation"
         onClick={() => setOpen(!open)}
@@ -58,7 +58,7 @@ function NavigationMenu({ locale, messages, pathname }: Props & { pathname: stri
       </button>
       <ul
         id="header-navigation"
-        className={`${open ? "flex" : "hidden"} flex-col gap-4 pt-4 md:flex md:flex-row md:flex-wrap md:justify-center md:pt-0`}
+        className={`${open ? "flex" : "hidden"} flex-col gap-4 rounded bg-white-to-grey-1 p-4 text-black md:flex md:flex-row md:flex-wrap md:justify-center md:bg-transparent md:p-0 md:text-inherit`}
       >
         {navigation.map((item) => {
           const href = `/${locale}${item.href}`;
@@ -66,7 +66,7 @@ function NavigationMenu({ locale, messages, pathname }: Props & { pathname: stri
           return (
             <li key={item.href}>
               <Link
-                className={current ? "font-bold underline" : "no-underline"}
+                className={current ? "font-bold no-underline hover:no-underline" : "no-underline"}
                 href={href}
                 aria-current={current}
                 onClick={() => setOpen(false)}

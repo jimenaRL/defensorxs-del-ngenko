@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import type { MouseEvent } from "react";
 import { localeCookie, locales, type Locale } from "@/lib/locales";
 
 type Props = {
@@ -12,7 +13,10 @@ type Props = {
 export default function LanguageSwitcher({ locale, label, languages }: Props) {
   const router = useRouter();
 
-  function changeLanguage(nextLocale: Locale) {
+  function changeLanguage(event: MouseEvent<HTMLButtonElement>) {
+    const nextLocale = locales.find((item) => item === event.currentTarget.value);
+    if (!nextLocale) throw new Error("Unsupported language selection");
+    if (nextLocale === locale) return;
     const secure = window.location.protocol === "https:" ? "; Secure" : "";
     document.cookie = `${localeCookie}=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
     const url = new URL(window.location.href);
@@ -23,25 +27,21 @@ export default function LanguageSwitcher({ locale, label, languages }: Props) {
   }
 
   return (
-    <div>
-      <select
-        id="language"
-        aria-label={label}
-        className="rounded border border-black bg-white-to-grey-1 px-2 py-1 text-black"
-        value={locale}
-        onChange={(event) => {
-          const nextLocale = locales.find(
-            (item) => item === event.target.value,
-          );
-          if (nextLocale) changeLanguage(nextLocale);
-        }}
-      >
-        {locales.map((item) => (
-          <option key={item} value={item} lang={item}>
-            {languages[item]}
-          </option>
-        ))}
-      </select>
+    <div role="group" aria-label={label} className="inline-flex border border-current">
+      {locales.map((item) => (
+        <button
+          key={item}
+          type="button"
+          aria-label={languages[item]}
+          aria-pressed={item === locale}
+          lang={item}
+          value={item}
+          className={`px-3 py-1 text-xs font-semibold ${item === locale ? "bg-white-to-grey-3 text-black" : "bg-transparent text-inherit"}`}
+          onClick={changeLanguage}
+        >
+          {item.toUpperCase()}
+        </button>
+      ))}
     </div>
   );
 }

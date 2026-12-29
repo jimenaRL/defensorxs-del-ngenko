@@ -5,7 +5,7 @@ import type { Messages } from "@/lib/messages";
 
 export default function Header({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-white-to-grey-3 bg-white-to-grey-1 text-black">
+    <header className="sticky top-0 z-50 bg-transparent text-black">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-4 px-4 py-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-8">
         <HeaderHomeLink locale={locale} siteName={messages.siteName} />
         <HeaderNavigation locale={locale} messages={messages.navigation} />

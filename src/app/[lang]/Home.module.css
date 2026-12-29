@@ -1,6 +1,24 @@
+:global(body):has(> main > .sections) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+:global(body):has(> main > .sections) > :global(header) {
+  grid-area: 1 / 1;
+  align-self: start;
+  color: var(--color-white-to-grey-1);
+}
+
 :global(main):has(> .sections) {
+  grid-area: 1 / 1;
   max-width: none;
+  padding-top: 0;
   padding-inline: 0;
+}
+
+:global(body):has(> main > .sections) > :global(footer) {
+  grid-area: 2 / 1;
 }
 
 .sections > section {
