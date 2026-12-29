@@ -15,6 +15,21 @@ const exports = {};
 runInNewContext(outputText, { exports, require: createRequire(import.meta.url) });
 const CloudinaryVideo = exports.default;
 
+test("plays silently on a loop without controls", () => {
+  const html = renderToStaticMarkup(React.createElement(CloudinaryVideo, {
+    label: "Video",
+    src: "/video.mp4",
+    locale: "es",
+    fallbackText: "Video unavailable",
+  }));
+  const video = html.match(/<video\b[^>]*>/)?.[0];
+  assert.ok(video);
+  for (const attribute of ["autoPlay", "loop", "muted", "playsInline"]) {
+    assert.match(video, new RegExp(`\\b${attribute}=""`));
+  }
+  assert.doesNotMatch(video, /\bcontrols(?:=|\s|>)/);
+});
+
 test("renders a default caption track for each locale", () => {
   for (const locale of ["es", "en", "fr"]) {
     const html = renderToStaticMarkup(React.createElement(CloudinaryVideo, {

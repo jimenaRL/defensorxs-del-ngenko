@@ -19,9 +19,11 @@ export default function CloudinaryVideo({
     <figure className="w-full">
       <video
         aria-label={label}
-        className="aspect-video w-full border border-white-to-grey-4 bg-black object-contain"
-        controls
+        className="aspect-video w-full bg-black object-contain"
+        autoPlay
         crossOrigin={captions ? "anonymous" : undefined}
+        loop
+        muted
         playsInline
         preload="metadata"
         poster={poster ?? undefined}

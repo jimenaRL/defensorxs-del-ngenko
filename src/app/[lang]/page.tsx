@@ -27,7 +27,7 @@ export default async function HomePage() {
           locale={locale}
           fallbackText={home.introduction.videoFallback}
         />
-        <div>
+        <div className={styles.introductionText}>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{home.title}</h1>
           <p className="mt-4 max-w-2xl text-lg">{home.description}</p>
           <p className="mt-4 max-w-2xl text-lg">{home.introduction.schoolParagraph}</p>

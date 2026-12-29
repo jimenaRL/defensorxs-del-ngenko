@@ -103,7 +103,7 @@ test("home renders the requested sections and media placeholders in each languag
     assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
     assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
     assert.equal((sections[0].match(/role="img"/g) ?? []).length, 0);
-    assert.match(sections[0], /<video\b[^>]*\bcontrols=""[^>]*\bplaysInline=""[^>]*\bpreload="metadata"/);
+    assert.match(sections[0], /<video\b[^>]*\bautoPlay=""[^>]*\bloop=""[^>]*\bmuted=""[^>]*\bplaysInline=""/);
     assert.match(sections[1], /id="purpose-title"/);
     assert.equal((sections[1].match(/<p\b/g) ?? []).length, 2);
     assert.match(sections[2], /id="home-videos-title"/);

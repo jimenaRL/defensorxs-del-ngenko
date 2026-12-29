@@ -1,3 +1,22 @@
+:global(main):has(> .sections) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.sections > section {
+  width: min(calc(100% - 2rem), 70rem);
+  margin-inline: auto;
+}
+
+.sections > section:first-child {
+  width: 100%;
+}
+
+.introductionText {
+  width: min(calc(100% - 2rem), 70rem);
+  margin-inline: auto;
+}
+
 .sections > section + section {
   position: relative;
 }
