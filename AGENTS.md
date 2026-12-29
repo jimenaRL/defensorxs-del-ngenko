@@ -83,9 +83,8 @@ corresponding `.html` paths to these clean paths.
 
 ## Shared site shell
 
-- Header: a home-linked site identity/logo placeholder and a four-item primary
-  navigation in this order: about/home (`/`),
-  escuela (`/escuela`), ediciones (`/ediciones`), surterritoria (`/surterritoria`), ayuda (`/ayuda`). Desktop navigation is visible at wider widths. Mobile has an accessible open/close menu containing
+- Header: a home-linked site identity/logo placeholder and a three-item primary
+  navigation in this order: ediciones (`/ediciones`), surterritoria (`/surterritoria`), ayuda (`/ayuda`). Desktop navigation is visible at wider widths. Mobile has an accessible open/close menu containing
   the same links in the same order. Indicate the active page and close the
   menu after navigation.
 - Place the skip link before the header; it targets the page's main content.

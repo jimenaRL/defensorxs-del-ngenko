@@ -4,7 +4,7 @@ Start the development server with `npm install` and `npm run dev`. Run
 `npm run lint`, `npm run build`, and `node --test tests/*.test.mjs` to verify
 changes.
 
-Each page has a language-prefixed URL, such as `/es/videos`, `/en/escuela`,
+Each page has a language-prefixed URL, such as `/es`, `/en/ayuda`,
 or `/fr/ediciones/edicion-1`. Unprefixed routes redirect to the saved language
 selection or the browser's preferred supported language, with Spanish as the
 fallback. The navigation language selector preserves the current path, query,

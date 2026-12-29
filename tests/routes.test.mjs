@@ -52,8 +52,6 @@ after(async () => {
 test("each localized route renders on direct requests", async () => {
   const paths = [
     ["", (copy) => copy.home],
-    ["/videos", (copy) => copy.videos],
-    ["/escuela", (copy) => copy.school],
     ["/ediciones", (copy) => ({ title: copy.navigation.editions })],
     ["/surterritoria", (copy) => copy.collective],
     ["/ayuda", (copy) => copy.help],
@@ -70,9 +68,7 @@ test("each localized route renders on direct requests", async () => {
       const html = await response.text();
       assert.match(html, new RegExp(`<html lang="${locale}"`));
       const copy = getCopy(messages);
-      if (path !== "/videos") {
-        assert.ok(html.includes(`>${escapeHtml(copy.title)}</h1>`), `heading for /${locale}${path}`);
-      }
+      assert.ok(html.includes(`>${escapeHtml(copy.title)}</h1>`), `heading for /${locale}${path}`);
       if (copy.description) assert.ok(html.includes(escapeHtml(copy.description)), `description for /${locale}${path}`);
       assert.ok(html.includes(`<title>${escapeHtml(copy.title)} | ${escapeHtml(messages.metadata.title)}</title>`), `metadata for /${locale}${path}`);
     }
@@ -173,23 +169,22 @@ test("video assets are served without locale redirects and support range request
   assert.equal(partial.headers.get("content-range"), `bytes 0-4/${videoFixture.length}`);
   assert.deepEqual(Buffer.from(await partial.arrayBuffer()), videoFixture.subarray(0, 5));
 
-  const page = await fetch(`${origin}/videos`, { redirect: "manual" });
+  const page = await fetch(`${origin}/ediciones`, { redirect: "manual" });
   assert.equal(page.status, 307);
 });
 
-test("localized video pages have no main content", async () => {
+test("removed videos and escuela routes return 404", async () => {
   for (const locale of ["es", "en", "fr"]) {
-    const response = await fetch(`${origin}/${locale}/videos`);
-    const html = await response.text();
-    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
-    assert.ok(main, `main element for ${locale}`);
-    assert.equal(main[1].replace(/<!--[\s\S]*?-->/g, "").trim(), "", `empty main content for ${locale}`);
+    for (const path of ["/videos", "/escuela"]) {
+      const response = await fetch(`${origin}/${locale}${path}`, { redirect: "manual" });
+      assert.equal(response.status, 404, `/${locale}${path}`);
+    }
   }
 });
 
 test("the header keeps the site title as the home link, not a navigation item", async () => {
   for (const locale of ["es", "en", "fr"]) {
-    const response = await fetch(`${origin}/${locale}/videos`);
+    const response = await fetch(`${origin}/${locale}`);
     const html = await response.text();
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     const nav = header?.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
@@ -198,14 +193,13 @@ test("the header keeps the site title as the home link, not a navigation item", 
     assert.ok(header.includes(`href="/${locale}"`));
     assert.match(nav, /<button\b[^>]*aria-expanded="false"[^>]*aria-controls="header-navigation"/);
     const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(links, ["/escuela", "/videos", "/ediciones", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
+    assert.deepEqual(links, ["/ediciones", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
   }
 });
 
 test("the header identifies the current page or section", async () => {
   for (const [path, href, current] of [
     ["/es", "/es", "page"],
-    ["/es/videos", "/es/videos", "page"],
     ["/es/ediciones/edicion-1", "/es/ediciones", "location"],
   ]) {
     const response = await fetch(`${origin}${path}`);
