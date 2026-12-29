@@ -100,8 +100,8 @@ corresponding `.html` paths to these clean paths.
 There is one coherent page heading and subordinate headings; section names below
 are semantic identifiers for placeholder content.
 
-1. **Introduction:** site/school heading, introductory paragraph, and three
-   supporting image placeholders.
+1. **Introduction:** site/school heading, introductory paragraph, and one
+   supporting video placeholder.
 2. **Purpose:** introductory heading and two distinct goal statements.
 3. **Videos:** six video placeholders. Each video has a three lines paragraph explanation below.
 4. **Context:** heading and descriptive paragraph about the geografical place,
