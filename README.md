@@ -16,8 +16,12 @@ Shared navigation and edition slugs live in `src/data/`; reusable components
 are in `src/components/`.
 
 The home page's section text, media placeholder labels, accordion topics, and
-gallery captions are in the `home` object of each language file. The media
-placeholders do not load videos or images.
+gallery captions are in the `home` object of each language file. The
+introduction video uses `home.introduction.videoUrl`; `videoPoster` and
+`videoCaptions` can contain poster and locale-specific WebVTT URLs or `null`.
+When captions are enabled, the video and caption servers must allow
+cross-origin requests from the website. Other media placeholders do not load
+videos or images.
 
 Store website videos in `public/media/videos/`; they are served from
 `/media/videos/` (for example, `public/media/videos/example.mp4` is available

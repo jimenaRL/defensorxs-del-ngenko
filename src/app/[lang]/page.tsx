@@ -1,7 +1,9 @@
+import CloudinaryVideo from "@/components/CloudinaryVideo";
 import MediaPlaceholder from "@/components/MediaPlaceholder";
 import PlaceTerritory from "@/components/PlaceTerritory";
 import SchoolAccordion from "@/components/SchoolAccordion";
 import { getCurrentMessages } from "@/lib/messages";
+import { lang } from "next/root-params";
 import styles from "./Home.module.css";
 
 const campaignUrl = "https://www.gofundme.com/f/spirit-of-water-school-mapuche-youth-defend-their-rivers";
@@ -13,10 +15,18 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const { home } = await getCurrentMessages();
+  const locale = await lang();
   return (
     <div className={`${styles.sections} space-y-16 sm:space-y-24`}>
       <section className="grid gap-8">
-        <MediaPlaceholder label={home.introduction.video} placeholder={home.videoPlaceholder} type="video" shade="medium" />
+        <CloudinaryVideo
+          label={home.introduction.video}
+          src={home.introduction.videoUrl}
+          poster={home.introduction.videoPoster}
+          captions={home.introduction.videoCaptions}
+          locale={locale}
+          fallbackText={home.introduction.videoFallback}
+        />
         <div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{home.title}</h1>
           <p className="mt-4 max-w-2xl text-lg">{home.description}</p>

@@ -83,7 +83,7 @@ test("media placeholders show decorative icons while retaining accessible labels
   const response = await fetch(`${origin}/es`);
   assert.equal(response.status, 200);
   const html = await response.text();
-  const image = html.match(/<div role="img" aria-label="Imagen pendiente: La escuela y el territorio"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  const image = html.match(/<div role="img" aria-label="Imagen pendiente: Aprender juntxs en la escuela"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   const video = html.match(/<div role="img" aria-label="Video pendiente: Video A"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(image);
   assert.match(image, /<svg aria-hidden="true"[^>]*>/);
@@ -106,7 +106,8 @@ test("home renders the requested sections and media placeholders in each languag
     assert.match(sections[0], /<h1\b/);
     assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
     assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
-    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 3);
+    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 0);
+    assert.match(sections[0], /<video\b[^>]*\bcontrols=""[^>]*\bplaysInline=""[^>]*\bpreload="metadata"/);
     assert.match(sections[1], /id="purpose-title"/);
     assert.equal((sections[1].match(/<p\b/g) ?? []).length, 2);
     assert.match(sections[2], /id="home-videos-title"/);

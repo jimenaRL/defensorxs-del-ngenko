@@ -32,7 +32,11 @@
         "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
       ],
-      "video": "La escuela y el territorio"
+      "video": "La escuela y el territorio",
+      "videoUrl": "https://res.cloudinary.com/s9ij2uoz/video/upload/v1798545831/video-5-web.mp4",
+      "videoPoster": null,
+      "videoCaptions": null,
+      "videoFallback": "Este navegador no puede reproducir este video."
     },
     "purpose": {
       "title": "Nuestro propósito",
