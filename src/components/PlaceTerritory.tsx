@@ -25,26 +25,26 @@ export default function PlaceTerritory({ territory, imagePlaceholder }: Props) {
           <button
             key={image}
             type="button"
-            className={`text-left ${selected === index ? "outline-3 outline-offset-2 outline-black" : ""}`}
+            className="text-left"
             aria-label={`${territory.select} ${index + 1}: ${image}`}
             aria-pressed={selected === index}
             onClick={() => setSelected(index)}
           >
             <MediaPlaceholder label={image} placeholder={imagePlaceholder} />
-            <span className="mt-2 block">{image}</span>
+            <span className={`mt-2 block ${selected === index ? "font-bold underline" : ""}`}>{image}</span>
           </button>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button type="button" className="border border-black px-4 py-2" onClick={() => move(-1)}>
+        <button type="button" className="border border-current px-4 py-2" onClick={() => move(-1)}>
           {territory.previous}
         </button>
-        <button type="button" className="border border-black px-4 py-2" onClick={() => move(1)}>
+        <button type="button" className="border border-current px-4 py-2" onClick={() => move(1)}>
           {territory.next}
         </button>
         <button
           type="button"
-          className="bg-black px-4 py-2 text-white-to-grey-1"
+          className="border border-current px-4 py-2 text-font"
           onClick={() => dialog.current?.showModal()}
         >
           {territory.open}
@@ -56,7 +56,7 @@ export default function PlaceTerritory({ territory, imagePlaceholder }: Props) {
       <dialog
         ref={dialog}
         aria-labelledby="territory-dialog-title"
-        className={`${styles.dialog} fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,60rem)] overflow-y-auto border border-black bg-white-to-grey-1 p-4 text-black sm:p-8`}
+        className={`${styles.dialog} fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,60rem)] overflow-y-auto border border-black bg-background p-4 text-font sm:p-8`}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault();

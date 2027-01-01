@@ -1,14 +1,78 @@
 
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Euclid Flex Medium";
+  src: url("/fonts/euclid-flex/EuclidFlexMedium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boldonse";
+  src: url("/fonts/Boldonse-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Editorial New";
+  src: url("/fonts/editorial-new-font-family/PPEditorialNew-Regular-BF644b214ff145f.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/roboto/Roboto-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend/Lexend-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
+  --font-sans: "Euclid Flex Medium", sans-serif;
   --color-*: initial;
-  --color-white-to-grey-1: #ffffff;
+  --color-background: #f6f5ee;
   --color-white-to-grey-2: #dddddd;
   --color-white-to-grey-3: #cbcbcb;
   --color-white-to-grey-4: #a6a6a6;
   --color-white-to-grey-5: #818181;
   --color-black: #000000;
+  --color-font: #255F31;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Euclid Flex Medium", sans-serif;
+}
+
+:is(h1, h2, h3, h4, h5, h6),
+:is(h1, h2, h3, h4, h5, h6) button {
+  font-family: "PP Editorial New", serif;
+}
+
+header[data-over-video] {
+  background-color: transparent;
+}
+
+body > header:not([data-over-video]) {
+  box-shadow: inset 0 -1px currentColor;
 }
 
 :focus-visible {
@@ -16,7 +80,7 @@
   outline-offset: 3px;
 }
 
-a:hover {
+a:hover:not(header a[aria-current]) {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;

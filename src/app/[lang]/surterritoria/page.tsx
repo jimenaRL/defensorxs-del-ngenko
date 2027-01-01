@@ -17,9 +17,9 @@ export default async function SurTerritoriaPage() {
       </div>
       <div className="mt-10 grid items-end gap-8 md:grid-cols-[3fr_4fr]">
         <div className="[&>div]:aspect-square">
-          <MediaPlaceholder label={collective.image} placeholder={home.imagePlaceholder} shade="medium" />
+          <MediaPlaceholder label={collective.image} placeholder={home.imagePlaceholder} />
         </div>
-        <div className="bg-black p-6 text-white-to-grey-1 sm:p-8">
+        <div className="bg-black p-6 text-font sm:p-8">
           <h3 className="text-xl font-bold">{collective.aboutTitle}</h3>
           <p className="mt-6">{collective.aboutText}</p>
         </div>

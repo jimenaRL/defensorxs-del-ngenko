@@ -52,8 +52,6 @@ after(async () => {
 test("each localized route renders on direct requests", async () => {
   const paths = [
     ["", (copy) => copy.home],
-    ["/videos", (copy) => copy.videos],
-    ["/escuela", (copy) => copy.school],
     ["/ediciones", (copy) => ({ title: copy.navigation.editions })],
     ["/surterritoria", (copy) => copy.collective],
     ["/ayuda", (copy) => copy.help],
@@ -70,9 +68,7 @@ test("each localized route renders on direct requests", async () => {
       const html = await response.text();
       assert.match(html, new RegExp(`<html lang="${locale}"`));
       const copy = getCopy(messages);
-      if (path !== "/videos") {
-        assert.ok(html.includes(`>${escapeHtml(copy.title)}</h1>`), `heading for /${locale}${path}`);
-      }
+      assert.ok(html.includes(`>${escapeHtml(copy.title)}</h1>`), `heading for /${locale}${path}`);
       if (copy.description) assert.ok(html.includes(escapeHtml(copy.description)), `description for /${locale}${path}`);
       assert.ok(html.includes(`<title>${escapeHtml(copy.title)} | ${escapeHtml(messages.metadata.title)}</title>`), `metadata for /${locale}${path}`);
     }
@@ -83,7 +79,7 @@ test("media placeholders show decorative icons while retaining accessible labels
   const response = await fetch(`${origin}/es`);
   assert.equal(response.status, 200);
   const html = await response.text();
-  const image = html.match(/<div role="img" aria-label="Imagen pendiente: La escuela y el territorio"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  const image = html.match(/<div role="img" aria-label="Imagen pendiente: Aprender juntxs en la escuela"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   const video = html.match(/<div role="img" aria-label="Video pendiente: Video A"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(image);
   assert.match(image, /<svg aria-hidden="true"[^>]*>/);
@@ -92,6 +88,19 @@ test("media placeholders show decorative icons while retaining accessible labels
   assert.match(video, /<svg aria-hidden="true"[^>]*>/);
   assert.doesNotMatch(video, />Video pendiente<\/span>/);
   assert.match(video, />Video A<\/span>/);
+});
+
+test("image and video placeholders use the site background", async () => {
+  for (const path of ["/es", "/es/surterritoria"]) {
+    const response = await fetch(`${origin}${path}`);
+    const html = await response.text();
+    assert.match(html, /<body\b[^>]*class="[^"]*\bbg-background\b/);
+    const placeholders = [...html.matchAll(/<div role="img"[^>]*class="([^"]*)"[^>]*>/g)];
+    assert.ok(placeholders.length > 0, path);
+    for (const [, classes] of placeholders) {
+      assert.match(classes, /\bbg-background\b/, path);
+    }
+  }
 });
 
 test("home renders the requested sections and media placeholders in each language", async () => {
@@ -106,7 +115,8 @@ test("home renders the requested sections and media placeholders in each languag
     assert.match(sections[0], /<h1\b/);
     assert.match(sections[0], /<h2\b[^>]*>Curacautín<\/h2>/);
     assert.equal((sections[0].match(/<p\b/g) ?? []).length, 4);
-    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 3);
+    assert.equal((sections[0].match(/role="img"/g) ?? []).length, 0);
+    assert.match(sections[0], /<video\b[^>]*\bautoPlay=""[^>]*\bloop=""[^>]*\bmuted=""[^>]*\bplaysInline=""/);
     assert.match(sections[1], /id="purpose-title"/);
     assert.equal((sections[1].match(/<p\b/g) ?? []).length, 2);
     assert.match(sections[2], /id="home-videos-title"/);
@@ -172,23 +182,42 @@ test("video assets are served without locale redirects and support range request
   assert.equal(partial.headers.get("content-range"), `bytes 0-4/${videoFixture.length}`);
   assert.deepEqual(Buffer.from(await partial.arrayBuffer()), videoFixture.subarray(0, 5));
 
-  const page = await fetch(`${origin}/videos`, { redirect: "manual" });
+  const page = await fetch(`${origin}/ediciones`, { redirect: "manual" });
   assert.equal(page.status, 307);
 });
 
-test("localized video pages have no main content", async () => {
+test("font assets are served without locale redirects", async () => {
+  for (const fontPath of [
+    "/fonts/euclid-flex/EuclidFlexMedium.ttf",
+    "/fonts/editorial-new-font-family/PPEditorialNew-Regular-BF644b214ff145f.otf",
+    "/fonts/roboto/Roboto-Variable.ttf",
+    "/fonts/lexend/Lexend-Variable.ttf",
+  ]) {
+    const response = await fetch(`${origin}${fontPath}`, {
+      headers: { "accept-language": "fr" },
+      redirect: "manual",
+    });
+    assert.equal(response.status, 200, fontPath);
+    assert.match(response.headers.get("content-type"), /font/, fontPath);
+    assert.deepEqual(
+      Buffer.from(await response.arrayBuffer()),
+      await readFile(new URL(`../public${fontPath}`, import.meta.url)),
+    );
+  }
+});
+
+test("removed videos and escuela routes return 404", async () => {
   for (const locale of ["es", "en", "fr"]) {
-    const response = await fetch(`${origin}/${locale}/videos`);
-    const html = await response.text();
-    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
-    assert.ok(main, `main element for ${locale}`);
-    assert.equal(main[1].replace(/<!--[\s\S]*?-->/g, "").trim(), "", `empty main content for ${locale}`);
+    for (const path of ["/videos", "/escuela"]) {
+      const response = await fetch(`${origin}/${locale}${path}`, { redirect: "manual" });
+      assert.equal(response.status, 404, `/${locale}${path}`);
+    }
   }
 });
 
 test("the header keeps the site title as the home link, not a navigation item", async () => {
   for (const locale of ["es", "en", "fr"]) {
-    const response = await fetch(`${origin}/${locale}/videos`);
+    const response = await fetch(`${origin}/${locale}`);
     const html = await response.text();
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     const nav = header?.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
@@ -197,14 +226,29 @@ test("the header keeps the site title as the home link, not a navigation item", 
     assert.ok(header.includes(`href="/${locale}"`));
     assert.match(nav, /<button\b[^>]*aria-expanded="false"[^>]*aria-controls="header-navigation"/);
     const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(links, ["/escuela", "/videos", "/ediciones", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
+    assert.deepEqual(links, ["/ediciones", "/surterritoria", "/ayuda"].map((path) => `/${locale}${path}`));
+  }
+});
+
+test("the language switcher shows each language and marks the active one", async () => {
+  for (const locale of ["es", "en", "fr"]) {
+    const response = await fetch(`${origin}/${locale}`);
+    const html = await response.text();
+    const group = html.match(/<div\b[^>]*role="group"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(group, locale);
+    const buttons = [...group.matchAll(/<button\b([^>]*)>([^<]+)<\/button>/g)];
+    assert.equal(buttons.length, 3, locale);
+    for (const [index, language] of ["es", "en", "fr"].entries()) {
+      assert.match(buttons[index][1], new RegExp(`\\blang="${language}"`));
+      assert.match(buttons[index][1], new RegExp(`\\baria-pressed="${language === locale}"`));
+      assert.equal(buttons[index][2], language.toUpperCase());
+    }
   }
 });
 
 test("the header identifies the current page or section", async () => {
   for (const [path, href, current] of [
     ["/es", "/es", "page"],
-    ["/es/videos", "/es/videos", "page"],
     ["/es/ediciones/edicion-1", "/es/ediciones", "location"],
   ]) {
     const response = await fetch(`${origin}${path}`);
@@ -216,6 +260,10 @@ test("the header identifies the current page or section", async () => {
     assert.equal(active.length, 1, path);
     assert.ok(active[0][1].includes(`href="${href}"`), path);
     assert.ok(active[0][1].includes(`aria-current="${current}"`), path);
+    const classes = active[0][1].match(/\bclass="([^"]*)"/)?.[1].split(/\s+/);
+    assert.ok(classes, path);
+    assert.ok(!classes.includes("underline"), path);
+    assert.ok(classes.includes("hover:no-underline"), path);
   }
 });
 

@@ -1,7 +1,9 @@
+import CloudinaryVideo from "@/components/CloudinaryVideo";
 import MediaPlaceholder from "@/components/MediaPlaceholder";
 import PlaceTerritory from "@/components/PlaceTerritory";
 import SchoolAccordion from "@/components/SchoolAccordion";
 import { getCurrentMessages } from "@/lib/messages";
+import { lang } from "next/root-params";
 import styles from "./Home.module.css";
 
 const campaignUrl = "https://www.gofundme.com/f/spirit-of-water-school-mapuche-youth-defend-their-rivers";
@@ -13,11 +15,19 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const { home } = await getCurrentMessages();
+  const locale = await lang();
   return (
     <div className={`${styles.sections} space-y-16 sm:space-y-24`}>
       <section className="grid gap-8">
-        <MediaPlaceholder label={home.introduction.video} placeholder={home.videoPlaceholder} type="video" shade="medium" />
-        <div>
+        <CloudinaryVideo
+          label={home.introduction.video}
+          src={home.introduction.videoUrl}
+          poster={home.introduction.videoPoster}
+          captions={home.introduction.videoCaptions}
+          locale={locale}
+          fallbackText={home.introduction.videoFallback}
+        />
+        <div className={styles.introductionText}>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{home.title}</h1>
           <p className="mt-4 max-w-2xl text-lg">{home.description}</p>
           <p className="mt-4 max-w-2xl text-lg">{home.introduction.schoolParagraph}</p>
@@ -32,7 +42,7 @@ export default async function HomePage() {
         <h2 id="purpose-title" className="text-3xl font-bold">{home.purpose.title}</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {home.purpose.goals.map((goal) => (
-            <p key={goal} className="border-l-4 border-black pl-5 text-xl">{goal}</p>
+            <p key={goal} className="border-l-4 border-current pl-5 text-xl">{goal}</p>
           ))}
         </div>
       </section>
@@ -62,7 +72,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="importance-title" className="bg-white-to-grey-2 p-6 sm:p-10">
+      <section aria-labelledby="importance-title" className="p-6 sm:p-10">
         <h2 id="importance-title" className="text-3xl font-bold sm:text-4xl">{home.importance.title}</h2>
         <p className="mt-4 max-w-3xl text-lg">{home.importance.description}</p>
       </section>
@@ -76,11 +86,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="grid items-center gap-8 bg-white-to-grey-2 p-6 md:grid-cols-2 sm:p-10">
+      <section className="grid items-center gap-8 p-6 md:grid-cols-2 sm:p-10">
         <MediaPlaceholder label={home.programme.image} placeholder={home.imagePlaceholder} />
         <div>
           <h2 className="text-3xl font-bold">{home.programme.statement}</h2>
-          <a className="mt-6 inline-block bg-black px-5 py-3 font-bold text-white-to-grey-1" href={campaignUrl}>
+          <a className="mt-6 inline-block border border-current px-5 py-3 font-bold text-font underline" href={campaignUrl}>
             {home.programme.link}
           </a>
         </div>

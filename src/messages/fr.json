@@ -32,7 +32,11 @@
         "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
       ],
-      "video": "L'école et son territoire"
+      "video": "L'école et son territoire",
+      "videoUrl": "https://res.cloudinary.com/s9ij2uoz/video/upload/v1798548747/video-2-web.mp4",
+      "videoPoster": null,
+      "videoCaptions": null,
+      "videoFallback": "Ce navigateur ne peut pas lire cette vidéo."
     },
     "purpose": {
       "title": "Notre objectif",

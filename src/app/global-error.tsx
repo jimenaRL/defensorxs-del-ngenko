@@ -28,7 +28,7 @@ export default function GlobalError({
 
   return (
     <html lang={locale}>
-      <body className="min-h-screen bg-white-to-grey-1 font-sans text-black">
+      <body className="min-h-screen bg-background font-sans text-font">
         <main id="main" className="mx-auto w-full max-w-6xl px-4 py-12">
           <h1 className="text-3xl font-bold">{copy.title}</h1>
           <p className="mt-4">{copy.description}</p>

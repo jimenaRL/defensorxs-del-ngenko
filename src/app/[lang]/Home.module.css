@@ -1,3 +1,40 @@
+:global(body):has(> main > .sections) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+:global(body):has(> main > .sections) > :global(header) {
+  grid-area: 1 / 1;
+  align-self: start;
+  color: var(--color-font);
+}
+
+:global(main):has(> .sections) {
+  grid-area: 1 / 1;
+  max-width: none;
+  padding-top: 0;
+  padding-inline: 0;
+}
+
+:global(body):has(> main > .sections) > :global(footer) {
+  grid-area: 2 / 1;
+}
+
+.sections > section {
+  width: min(calc(100% - 2rem), 70rem);
+  margin-inline: auto;
+}
+
+.sections > section:first-child {
+  width: 100%;
+}
+
+.introductionText {
+  width: min(calc(100% - 2rem), 70rem);
+  margin-inline: auto;
+}
+
 .sections > section + section {
   position: relative;
 }
@@ -7,7 +44,7 @@
   top: -2rem;
   right: 0;
   left: 0;
-  border-top: 1px solid var(--color-black);
+  border-top: 1px solid currentColor;
   content: "";
 }
 
