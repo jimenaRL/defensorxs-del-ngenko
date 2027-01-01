@@ -3,21 +3,14 @@ type Props = {
   placeholder: string;
   type?: "image" | "video";
   portrait?: boolean;
-  shade?: "light" | "medium" | "dark";
 };
 
-const shades = {
-  light: "bg-white-to-grey-2 text-black",
-  medium: "bg-white-to-grey-5 text-black",
-  dark: "bg-black text-white-to-grey-1",
-};
-
-export default function MediaPlaceholder({ label, placeholder, type = "image", portrait = false, shade = "light" }: Props) {
+export default function MediaPlaceholder({ label, placeholder, type = "image", portrait = false }: Props) {
   return (
     <div
       role="img"
       aria-label={`${placeholder}: ${label}`}
-      className={`grid w-full grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] justify-items-center gap-2 border border-white-to-grey-4 p-4 text-center ${portrait ? "aspect-[4/5]" : "aspect-video"} ${shades[shade]}`}
+      className={`grid w-full grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] justify-items-center gap-2 border border-white-to-grey-4 bg-background p-4 text-center text-font ${portrait ? "aspect-[4/5]" : "aspect-video"}`}
     >
       {type === "video" && (
         <svg

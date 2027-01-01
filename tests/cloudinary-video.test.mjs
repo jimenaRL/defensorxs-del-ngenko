@@ -54,3 +54,61 @@ test("omits the caption track when no VTT URL is provided", () => {
   }));
   assert.doesNotMatch(html, /<track\b|crossorigin=/);
 });
+
+test("header is transparent only while fully over the video and resets on unmount", () => {
+  let heroBottom = 220;
+  let headerBottom = 100;
+  let transparent = false;
+  let scroll;
+  let resize;
+  let cleanup;
+  let disconnected = false;
+  const header = {
+    getBoundingClientRect: () => ({ top: 0, bottom: headerBottom }),
+    toggleAttribute: (_name, value) => { transparent = value; },
+    removeAttribute: () => { transparent = false; },
+  };
+  const hero = { getBoundingClientRect: () => ({ top: 0, bottom: heroBottom }) };
+  const fakeReact = {
+    useRef: () => ({ current: hero }),
+    useEffect: (effect) => { cleanup = effect(); },
+  };
+  const fakeWindow = {
+    addEventListener: (_event, callback) => { scroll = callback; },
+    removeEventListener: (_event, callback) => { assert.equal(callback, scroll); scroll = undefined; },
+  };
+  class FakeResizeObserver {
+    constructor(callback) { resize = callback; }
+    observe() {}
+    disconnect() { disconnected = true; }
+  }
+  const component = {};
+  const require = createRequire(import.meta.url);
+  runInNewContext(outputText, {
+    exports: component,
+    require: (name) => name === "react" ? fakeReact : require(name),
+    document: { querySelector: () => header },
+    window: fakeWindow,
+    ResizeObserver: FakeResizeObserver,
+  });
+  component.default({ label: "Video", src: "/video.mp4", locale: "es", fallbackText: "Unavailable" });
+  assert.equal(transparent, true);
+
+  heroBottom = 99;
+  scroll();
+  assert.equal(transparent, false);
+
+  heroBottom = 220;
+  scroll();
+  headerBottom = 221;
+  resize();
+  assert.equal(transparent, false);
+
+  headerBottom = 100;
+  resize();
+  assert.equal(transparent, true);
+  cleanup();
+  assert.equal(transparent, false);
+  assert.equal(scroll, undefined);
+  assert.equal(disconnected, true);
+});

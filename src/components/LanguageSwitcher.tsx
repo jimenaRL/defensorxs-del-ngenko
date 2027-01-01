@@ -36,7 +36,7 @@ export default function LanguageSwitcher({ locale, label, languages }: Props) {
           aria-pressed={item === locale}
           lang={item}
           value={item}
-          className={`px-3 py-1 text-xs font-semibold ${item === locale ? "bg-white-to-grey-3 text-black" : "bg-transparent text-inherit"}`}
+          className={`px-3 py-1 text-xs font-semibold ${item === locale ? "bg-white-to-grey-3 text-font" : "bg-transparent text-inherit"}`}
           onClick={changeLanguage}
         >
           {item.toUpperCase()}

@@ -26,7 +26,7 @@ export default function Footer({ text, locale }: { text: FooterText; locale: Loc
   }
 
   return (
-    <footer className="border-t border-white-to-grey-3 bg-white-to-grey-1 px-4 py-6 text-black">
+    <footer className="border-t border-white-to-grey-3 bg-background px-4 py-6 text-font">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs sm:text-base">
         <a
           className="flex items-center gap-2 justify-self-start"

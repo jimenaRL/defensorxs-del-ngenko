@@ -23,9 +23,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang}>
-      <body className="flex min-h-screen flex-col bg-white-to-grey-1 font-sans text-black">
+      <body className="flex min-h-screen flex-col bg-background font-sans text-font">
         <a
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10 focus:bg-white-to-grey-1 focus:p-3 focus:text-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10 focus:bg-background focus:p-3 focus:text-font"
           href="#main"
         >
           {messages.skipLink}

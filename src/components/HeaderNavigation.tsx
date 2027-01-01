@@ -58,7 +58,7 @@ function NavigationMenu({ locale, messages, pathname }: Props & { pathname: stri
       </button>
       <ul
         id="header-navigation"
-        className={`${open ? "flex" : "hidden"} flex-col gap-4 rounded bg-white-to-grey-1 p-4 text-black md:flex md:flex-row md:flex-wrap md:justify-center md:bg-transparent md:p-0 md:text-inherit`}
+        className={`${open ? "flex" : "hidden"} flex-col gap-4 rounded bg-background p-4 text-font md:flex md:flex-row md:flex-wrap md:justify-center md:bg-transparent md:p-0 md:text-inherit`}
       >
         {navigation.map((item) => {
           const href = `/${locale}${item.href}`;

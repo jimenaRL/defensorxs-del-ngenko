@@ -90,6 +90,19 @@ test("media placeholders show decorative icons while retaining accessible labels
   assert.match(video, />Video A<\/span>/);
 });
 
+test("image and video placeholders use the site background", async () => {
+  for (const path of ["/es", "/es/surterritoria"]) {
+    const response = await fetch(`${origin}${path}`);
+    const html = await response.text();
+    assert.match(html, /<body\b[^>]*class="[^"]*\bbg-background\b/);
+    const placeholders = [...html.matchAll(/<div role="img"[^>]*class="([^"]*)"[^>]*>/g)];
+    assert.ok(placeholders.length > 0, path);
+    for (const [, classes] of placeholders) {
+      assert.match(classes, /\bbg-background\b/, path);
+    }
+  }
+});
+
 test("home renders the requested sections and media placeholders in each language", async () => {
   const campaign = "https://www.gofundme.com/f/spirit-of-water-school-mapuche-youth-defend-their-rivers";
   for (const locale of ["es", "en", "fr"]) {
@@ -171,6 +184,26 @@ test("video assets are served without locale redirects and support range request
 
   const page = await fetch(`${origin}/ediciones`, { redirect: "manual" });
   assert.equal(page.status, 307);
+});
+
+test("font assets are served without locale redirects", async () => {
+  for (const fontPath of [
+    "/fonts/euclid-flex/EuclidFlexMedium.ttf",
+    "/fonts/editorial-new-font-family/PPEditorialNew-Regular-BF644b214ff145f.otf",
+    "/fonts/roboto/Roboto-Variable.ttf",
+    "/fonts/lexend/Lexend-Variable.ttf",
+  ]) {
+    const response = await fetch(`${origin}${fontPath}`, {
+      headers: { "accept-language": "fr" },
+      redirect: "manual",
+    });
+    assert.equal(response.status, 200, fontPath);
+    assert.match(response.headers.get("content-type"), /font/, fontPath);
+    assert.deepEqual(
+      Buffer.from(await response.arrayBuffer()),
+      await readFile(new URL(`../public${fontPath}`, import.meta.url)),
+    );
+  }
 });
 
 test("removed videos and escuela routes return 404", async () => {
