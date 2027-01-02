@@ -48,6 +48,16 @@
   content: "";
 }
 
+@media (width < 40rem) {
+  .sections > section:first-child > figure > video {
+    display: block;
+    height: 100vh;
+    height: 100svh;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
 @media (min-width: 40rem) {
   .sections > section + section::before {
     top: -3rem;
