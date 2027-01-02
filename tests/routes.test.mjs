@@ -83,11 +83,12 @@ test("media placeholders show decorative icons while retaining accessible labels
   const video = html.match(/<div role="img" aria-label="Video pendiente: Video A"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(image);
   assert.match(image, /<svg aria-hidden="true"[^>]*>/);
+  assert.match(image, />Aprender juntxs en la escuela<\/span>/);
   assert.doesNotMatch(image, />Imagen pendiente<\/span>/);
   assert.ok(video);
   assert.match(video, /<svg aria-hidden="true"[^>]*>/);
   assert.doesNotMatch(video, />Video pendiente<\/span>/);
-  assert.match(video, />Video A<\/span>/);
+  assert.doesNotMatch(video, /<span\b/);
 });
 
 test("image and video placeholders use the site background", async () => {

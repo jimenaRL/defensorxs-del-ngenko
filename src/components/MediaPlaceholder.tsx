@@ -3,9 +3,10 @@ type Props = {
   placeholder: string;
   type?: "image" | "video";
   portrait?: boolean;
+  showLabel?: boolean;
 };
 
-export default function MediaPlaceholder({ label, placeholder, type = "image", portrait = false }: Props) {
+export default function MediaPlaceholder({ label, placeholder, type = "image", portrait = false, showLabel = true }: Props) {
   return (
     <div
       role="img"
@@ -37,7 +38,7 @@ export default function MediaPlaceholder({ label, placeholder, type = "image", p
           <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
         </svg>
       )}
-      <span aria-hidden="true" className="row-start-3 self-start">{label}</span>
+      {showLabel && <span aria-hidden="true" className="row-start-3 self-start">{label}</span>}
     </div>
   );
 }
